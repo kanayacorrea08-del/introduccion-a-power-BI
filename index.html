@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVA: Introducción a Power BI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50">
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white shadow-lg flex-shrink-0 hidden md:flex md:flex-col">
+            <div class="p-4">
+                <div style="width: 150px; height: 150px;" class="p-2 mx-auto flex items-center justify-center bg-white rounded-full shadow-lg border-2 border-green-500 transition-shadow duration-300 hover:shadow-green-400">
+                    <img src="img/logo.webp" alt="Logo CINTIA" class="w-5/6 h-5/6 object-contain" loading="lazy">
+                </div>
+            </div>
+            <nav class="mt-6 flex-1">
+                <a href="#" class="sidebar-link active flex items-center py-3 px-6 font-medium text-slate-700" data-target="introduccion"><span class="mr-3 text-xl">🚀</span> Introducción</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="objetivos"><span class="mr-3 text-xl">🎯</span> Objetivos</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="contenido"><span class="mr-3 text-xl">📚</span> Contenido</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="actividades"><span class="mr-3 text-xl">✍️</span> Actividades</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="evaluacion"><span class="mr-3 text-xl">✔️</span> Evaluación</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="recursos"><span class="mr-3 text-xl">📖</span> Recursos</a>
+                <a href="#" class="sidebar-link flex items-center py-3 px-6 font-medium text-slate-700" data-target="bibliografia"><span class="mr-3 text-xl">📚</span> Bibliografía</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 sm:p-6 md:p-10 bg-gray-50">
+            <!-- Mobile Header -->
+            <div class="md:hidden mb-6 flex flex-col items-center">
+                <div style="width: 100px; height: 100px;" class="p-2 flex items-center justify-center bg-white rounded-full shadow-lg transition-shadow duration-300 hover:shadow-green-400 mb-2">
+                    <img src="img/logo.webp" alt="Logo CINTIA" class="w-5/6 h-5/6 object-contain" loading="lazy">
+                </div>
+                 <select id="mobile-nav" class="w-full mt-2 p-2 border rounded-md bg-white shadow-sm">
+                    <option value="introduccion">🚀 Introducción</option>
+                    <option value="objetivos">🎯 Objetivos</option>
+                    <option value="contenido">📚 Contenido</option>
+                    <option value="actividades">✍️ Actividades</option>
+                    <option value="evaluacion">✔️ Evaluación</option>
+                    <option value="recursos">📖 Recursos</option>
+                    <option value="bibliografia">📚 Bibliografía</option>
+                </select>
+            </div>
+
+            <!-- Introducción -->
+            <div id="introduccion" class="content-pane active">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-4">📊 Introducción a Power BI</h2>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    Este Objeto Virtual de Aprendizaje te guía paso a paso en el uso de <strong>Microsoft Power BI Desktop</strong> como herramienta para analizar y visualizar datos de forma profesional. A lo largo del curso aprenderás a importar información desde archivos de Excel, transformarla con Power Query, construir modelos de datos y crear dashboards interactivos que apoyen la toma de decisiones.
+                </p>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    El curso está diseñado para el <strong>autoestudio</strong>. Verás videos cortos grabados por el docente, revisarás lecturas guía y desarrollarás actividades prácticas en tu propio equipo. También contarás con un horario de tutoría para resolver dudas técnicas o conceptuales relacionadas con los reportes.
+                </p>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    No necesitas ser experto en programación; basta con manejar conceptos básicos de hojas de cálculo. Power BI te permitirá transformar tablas extensas en gráficos claros, tarjetas de indicadores y reportes resumidos que podrás presentar en clase o en tu trabajo.
+                </p>
+                <div class="speech-controls mb-4 p-3 bg-green-100 rounded-lg flex items-center flex-wrap gap-2 mt-4" data-target="introduccion">
+                    <button class="play-btn bg-green-600 hover:bg-green-700 text-white font-medium py-1 px-4 rounded-full flex items-center">
+                        <span class="mr-1">▶️</span> Leer
+                    </button>
+                    <button class="pause-btn bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-1 px-4 rounded-full flex items-center" disabled>
+                        <span class="mr-1">⏸️</span> Pausar
+                    </button>
+                    <button class="stop-btn bg-red-500 hover:bg-red-600 text-white font-medium py-1 px-4 rounded-full flex items-center" disabled>
+                        <span class="mr-1">⏹️</span> Detener
+                    </button>
+                    <div class="flex items-center ml-2">
+                        <label for="speech-rate-introduccion" class="text-sm text-green-800 mr-2">Velocidad:</label>
+                        <input type="range" class="speech-rate" id="speech-rate-introduccion" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Objetivos -->
+            <div id="objetivos" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-6">Objetivos de aprendizaje</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                        <span class="text-green-700 mr-3 text-2xl">🧠</span>
+                        <span>Comprender qué es Power BI y en qué se diferencia de herramientas como Excel y Power BI Service.</span>
+                    </li>
+                    <li class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                        <span class="text-green-700 mr-3 text-2xl">🛠️</span>
+                        <span>Instalar Power BI Desktop y reconocer sus vistas principales: Informe, Datos y Modelo.</span>
+                    </li>
+                    <li class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                        <span class="text-green-700 mr-3 text-2xl">📂</span>
+                        <span>Importar y transformar datos con Power Query aplicando operaciones de limpieza básicas.</span>
+                    </li>
+                    <li class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                        <span class="text-green-700 mr-3 text-2xl">📊</span>
+                        <span>Crear dashboards con gráficos, tarjetas y segmentadores que permitan explorar la información.</span>
+                    </li>
+                    <li class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                        <span class="text-green-700 mr-3 text-2xl">🚀</span>
+                        <span>Diseñar un reporte final que combine varias tablas relacionadas, filtros, jerarquías y formato condicional.</span>
+                    </li>
+                </ul>
+                <div class="speech-controls mb-4 p-3 bg-green-100 rounded-lg flex items-center flex-wrap gap-2 mt-4" data-target="objetivos">
+                    <button class="play-btn bg-green-600 hover:bg-green-700 text-white font-medium py-1 px-4 rounded-full flex items-center">
+                        <span class="mr-1">▶️</span> Leer
+                    </button>
+                    <button class="pause-btn bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-1 px-4 rounded-full flex items-center" disabled>
+                        <span class="mr-1">⏸️</span> Pausar
+                    </button>
+                    <button class="stop-btn bg-red-500 hover:bg-red-600 text-white font-medium py-1 px-4 rounded-full flex items-center" disabled>
+                        <span class="mr-1">⏹️</span> Detener
+                    </button>
+                    <div class="flex items-center ml-2">
+                        <label for="speech-rate-objetivos" class="text-sm text-green-800 mr-2">Velocidad:</label>
+                        <input type="range" class="speech-rate" id="speech-rate-objetivos" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido -->
+            <div id="contenido" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-4">Estructura de contenido</h2>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                    El curso se organiza en tres módulos. A partir de los videos y lecturas, deberás replicar los pasos directamente en Power BI Desktop usando los archivos de práctica proporcionados por el docente.
+                </p>
+                <div class="space-y-6">
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">Módulo 1. Fundamentos de Power BI (4 horas)</h3>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1">
+                            <li>¿Qué es Power BI y para qué se utiliza en los proyectos de análisis de datos?</li>
+                            <li>Descarga e instalación de Power BI Desktop.</li>
+                            <li>Diferencias entre Power BI Desktop, Power BI Service y Excel.</li>
+                            <li>Proceso de desarrollo: obtener datos → transformar → modelar → visualizar.</li>
+                            <li>Interfaz de Power BI y formato de página del informe.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">Módulo 2. Dashboard – Reporte N.º 1 (8 horas)</h3>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1">
+                            <li>Descarga del material de práctica en Excel.</li>
+                            <li>Importar datos desde archivos Excel/CSV a Power BI.</li>
+                            <li>Transformar datos con Power Query: tipos de datos, eliminación de filas, columnas calculadas simples.</li>
+                            <li>Modelo de datos básico y diferencia entre Vista de datos y Power Query.</li>
+                            <li>Creación de visualizaciones básicas: barras, columnas, circular, tarjetas y segmentadores.</li>
+                            <li>Aplicar formato al reporte, opciones de página y bloqueo de objetos.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
+                        <h3 class="text-xl font-bold text-green-700 mb-2">Módulo 3. Dashboard – Reporte N.º 2 (8 horas)</h3>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1">
+                            <li>Descarga del segundo conjunto de datos.</li>
+                            <li>Conexión de varias tablas y creación de relaciones.</li>
+                            <li>Uso de visualizaciones de tabla y matriz.</li>
+                            <li>Columnas condicionales y función SI en Power BI para clasificar rangos.</li>
+                            <li>Visualizaciones intermedias: treemap, mapa y gráfico de dispersión.</li>
+                            <li>Segmentación, vista enfoque, jerarquías y paneles de filtros.</li>
+                            <li>Construcción del dashboard integrador como proyecto final.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actividades Prácticas -->
+            <div id="actividades" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-6">Actividades propuestas</h2>
+                <p class="text-slate-700 leading-relaxed mb-6">
+                    Todas las actividades se desarrollan en Power BI Desktop. Debes guardar cada archivo con tu nombre y el número de actividad para poder entregarlo en la plataforma institucional.
+                </p>
+                <div class="space-y-8">
+                    <div class="bg-white border-l-4 border-green-500 rounded-lg shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">🧩 Actividad 1. Instalación y reconocimiento de la interfaz</h3>
+                        <p class="mb-4 text-slate-700">
+                            Instala Power BI Desktop en tu equipo y realiza un recorrido por las vistas de Informe, Datos y Modelo. Identifica los paneles principales (Campos, Visualizaciones y Filtros) y el menú de Opciones de página.
+                        </p>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1 mb-4">
+                            <li>Toma una captura de pantalla donde se vean las tres vistas.</li>
+                            <li>Responde brevemente: ¿en qué se diferencia trabajar en Power BI frente a hacerlo solo en Excel?</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border-l-4 border-green-500 rounded-lg shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">📊 Actividad 2. Dashboard – Reporte N.º 1</h3>
+                        <p class="mb-4 text-slate-700">
+                            Usando el archivo de datos proporcionado por el docente, construye un dashboard con al menos tres gráficos (barras, columnas y circular), dos tarjetas de indicadores y un segmentador por categoría.
+                        </p>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1 mb-4">
+                            <li>Realiza las transformaciones necesarias en Power Query.</li>
+                            <li>Aplica un tema de colores coherente con la identidad gráfica de CINTIA.</li>
+                            <li>Bloquea los objetos una vez esté terminado el diseño.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white border-l-4 border-green-500 rounded-lg shadow-sm p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-3">🚀 Actividad 3. Proyecto final – Dashboard N.º 2</h3>
+                        <p class="mb-4 text-slate-700">
+                            Con el segundo conjunto de datos (múltiples tablas) diseña un dashboard que combine visualizaciones de tabla, matriz, treemap, mapa y dispersión, utilizando filtros, jerarquías y formato condicional.
+                        </p>
+                        <ul class="ml-6 list-disc text-slate-700 space-y-1 mb-4">
+                            <li>Define al menos una columna condicional para clasificar los datos por rangos.</li>
+                            <li>Configura filtros a nivel de página y de informe.</li>
+                            <li>Incluye una breve descripción del análisis en un cuadro de texto dentro del reporte.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluación -->
+            <div id="evaluacion" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-6">Evaluación</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-slate-600 mb-6">Responde el siguiente cuestionario de opción múltiple para comprobar tus conocimientos básicos sobre Power BI.</p>
+                    <div id="quiz-container"></div>
+                    <button id="submit-quiz-btn" class="mt-6 bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition-colors">Finalizar evaluación</button>
+                    <div id="quiz-result" class="mt-4 text-lg font-bold"></div>
+                </div>
+            </div>
+
+            <!-- Recursos -->
+            <div id="recursos" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-6">Recursos para profundizar</h2>
+                <p class="text-slate-700 leading-relaxed mb-6">
+                    A continuación se presentan algunos recursos recomendados para complementar el contenido del curso. Escanea los códigos QR o ingresa directamente a los enlaces.
+                </p>
+                <ul class="space-y-4">
+                    <li class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-green-500 flex flex-col sm:flex-row sm:items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-green-700">Curso básico de Power BI</h3>
+                            <p class="text-slate-600 text-sm mb-2">Lecciones en línea sobre conceptos fundamentales y primeros pasos.</p>
+                            <a href="https://eltiotech.com/que-es-power-bi-capitulo-1-curso-de-power-bi/" target="_blank" class="underline text-slate-700 hover:text-green-700">Ir al recurso</a>
+                        </div>
+                        <div class="mt-4 sm:mt-0 sm:ml-6 flex-shrink-0">
+                            <div class="bg-green-50 border border-green-300 rounded flex items-center justify-center" style="width:2cm;height:2cm;">
+                                <img src="img/Qr1.png" alt="QR Curso básico Power BI" class="max-w-full max-h-full object-contain" loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                    <li class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-green-500 flex flex-col sm:flex-row sm:items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-green-700">Descarga de Power BI Desktop</h3>
+                            <p class="text-slate-600 text-sm mb-2">Guía para descargar e instalar Power BI Desktop de forma gratuita.</p>
+                            <a href="https://eltiotech.com/descargar-e-instalacion-de-power-bi-gratis/" target="_blank" class="underline text-slate-700 hover:text-green-700">Ir al recurso</a>
+                        </div>
+                        <div class="mt-4 sm:mt-0 sm:ml-6 flex-shrink-0">
+                            <div class="bg-green-50 border border-green-300 rounded flex items-center justify-center" style="width:2cm;height:2cm;">
+                                <img src="img/Qr2.png" alt="QR Descarga Power BI" class="max-w-full max-h-full object-contain" loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Bibliografía -->
+            <div id="bibliografia" class="content-pane">
+                <h2 class="text-2xl sm:text-3xl font-bold text-green-800 mb-6">Bibliografía</h2>
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-green-500">
+                        <span class="block text-slate-700">
+                            Microsoft. (2024). <i>Introducción a Power BI</i>. Documentación oficial de Microsoft Power BI.
+                        </span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-green-500">
+                        <span class="block text-slate-700">
+                            Eltiotech. (2024). <i>Curso de Power BI: fundamentos y creación de reportes</i>. Recuperado de eltiotech.com.
+                        </span>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow border-l-4 border-green-500">
+                        <span class="block text-slate-700">
+                            Chandoo. (2023). <i>Power BI for Beginners</i>. Blog de analítica y visualización de datos.
+                        </span>
+                    </div>
+                </div>
+
+                <footer class="mt-12 pt-6 border-top-2 border-slate-200 text-center">
+                    <p class="text-slate-600 font-medium">Creado por:</p>
+                    <p class="text-green-800 font-bold text-lg">Centro de Innovación en TIC para el Apoyo de la Docencia CINTIA</p>
+                    <p class="text-slate-500 text-sm">Universidad de Córdoba</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para ampliar imágenes -->    
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="Imagen ampliada">
+            <button class="close-modal" id="closeModal">&times;</button>
+        </div>
+    </div>
+
+    <script src="js/speech.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/accordion.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>
